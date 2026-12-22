@@ -9,12 +9,21 @@ struct SettingsView: View {
     @State private var apiKeyInput: String = KeychainHelper.load(account: "translation_api_key")
     @State private var savedBanner: Bool = false
 
+    private var appVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             HStack {
-                Text("偏好设置")
-                    .font(.system(size: 18, weight: .bold))
-                    .foregroundColor(DevBoxTheme.textPrimary)
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text("偏好设置")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundColor(DevBoxTheme.textPrimary)
+                    Text("v\(appVersion)")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundColor(DevBoxTheme.textLabel)
+                }
                 Spacer()
                 Button("完成") {
                     KeychainHelper.save(apiKeyInput, for: "translation_api_key")
