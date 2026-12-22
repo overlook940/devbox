@@ -16,41 +16,42 @@ enum DevBoxTheme {
         })
     }
 
-    // MARK: - Surfaces
-    static let windowBackground = dynamic(lightHex: 0xFFFFFF, darkHex: 0x0F172A)
-    static let headerBackground = dynamic(lightHex: 0xF8FAFC, darkHex: 0x1E293B)
-    static let sidebarBackground = dynamic(lightHex: 0xF1F5F9, darkHex: 0x111827)
-    static let cardBackground = dynamic(lightHex: 0xF8FAFC, darkHex: 0x1E293B)
-    static let inputBackground = dynamic(lightHex: 0xFFFFFF, darkHex: 0x0B1220)
-    static let clipboardCardBackground = dynamic(lightHex: 0xFFFFFF, darkHex: 0x1E293B)
-    static let secondaryButtonBackground = dynamic(lightHex: 0xF1F5F9, darkHex: 0x334155)
+    // MARK: - Liquid Glass Surfaces (Calm & Readable)
+    static let windowBackground = dynamic(lightHex: 0xF8FAFC, darkHex: 0x0F172A, lightAlpha: 0.72, darkAlpha: 0.70)
+    static let headerBackground = dynamic(lightHex: 0xFFFFFF, darkHex: 0x1E293B, lightAlpha: 0.0, darkAlpha: 0.0)
+    static let sidebarBackground = dynamic(lightHex: 0xFFFFFF, darkHex: 0x1E293B, lightAlpha: 0.48, darkAlpha: 0.42)
+    static let cardBackground = dynamic(lightHex: 0xFFFFFF, darkHex: 0x1E293B, lightAlpha: 0.68, darkAlpha: 0.56)
+    static let inputBackground = dynamic(lightHex: 0xFFFFFF, darkHex: 0x0B1220, lightAlpha: 0.78, darkAlpha: 0.64)
+    static let clipboardCardBackground = dynamic(lightHex: 0xFFFFFF, darkHex: 0x1E293B, lightAlpha: 0.72, darkAlpha: 0.58)
+    static let secondaryButtonBackground = dynamic(lightHex: 0xE2E8F0, darkHex: 0x334155, lightAlpha: 0.68, darkAlpha: 0.62)
 
-    // MARK: - Borders
-    static let borderSubtle = dynamic(lightHex: 0xE2E8F0, darkHex: 0x334155)
-    static let borderStrong = dynamic(lightHex: 0xCBD5E1, darkHex: 0x475569)
+    // MARK: - Borders & Glass Rim Highlights
+    static let borderSubtle = dynamic(lightHex: 0x0F172A, darkHex: 0xFFFFFF, lightAlpha: 0.08, darkAlpha: 0.12)
+    static let borderStrong = dynamic(lightHex: 0x0F172A, darkHex: 0xFFFFFF, lightAlpha: 0.14, darkAlpha: 0.20)
+    static let glassHighlightBorder = dynamic(lightHex: 0xFFFFFF, darkHex: 0xFFFFFF, lightAlpha: 0.65, darkAlpha: 0.16)
 
-    // MARK: - Text
+    // MARK: - Text (High Contrast for Readability)
     static let textPrimary = dynamic(lightHex: 0x0F172A, darkHex: 0xF8FAFC)
-    static let textSecondary = dynamic(lightHex: 0x334155, darkHex: 0xE2E8F0)
+    static let textSecondary = dynamic(lightHex: 0x1E293B, darkHex: 0xE2E8F0)
     static let textMuted = dynamic(lightHex: 0x475569, darkHex: 0xCBD5E1)
-    static let textLabel = dynamic(lightHex: 0x64748B, darkHex: 0x94A3B8)
-    static let textHint = dynamic(lightHex: 0x94A3B8, darkHex: 0x64748B)
+    static let textLabel = dynamic(lightHex: 0x526074, darkHex: 0x94A3B8)
+    static let textHint = dynamic(lightHex: 0x7C8BA1, darkHex: 0x64748B)
 
     // MARK: - Brand & Active States
     static let accent = dynamic(lightHex: 0x2563EB, darkHex: 0x3B82F6)
-    static let activeNavBackground = dynamic(lightHex: 0xEFF6FF, darkHex: 0x1E3A8A, darkAlpha: 0.45)
-    static let activeNavBorder = dynamic(lightHex: 0xBFDBFE, darkHex: 0x3B82F6, darkAlpha: 0.6)
-    static let activeNavText = dynamic(lightHex: 0x1D4ED8, darkHex: 0x93C5FD)
+    static let activeNavBackground = dynamic(lightHex: 0x2563EB, darkHex: 0x3B82F6, lightAlpha: 0.12, darkAlpha: 0.26)
+    static let activeNavBorder = dynamic(lightHex: 0x2563EB, darkHex: 0x60A5FA, lightAlpha: 0.24, darkAlpha: 0.45)
+    static let activeNavText = dynamic(lightHex: 0x1D4ED8, darkHex: 0xBFDBFE)
 
     // MARK: - Status / Telemetry
     static let statusGreen = dynamic(lightHex: 0x10B981, darkHex: 0x34D399)
-    static let memoryPillBackground = dynamic(lightHex: 0xECFDF5, darkHex: 0x064E3B, darkAlpha: 0.55)
-    static let memoryPillBorder = dynamic(lightHex: 0xA7F3D0, darkHex: 0x059669, darkAlpha: 0.65)
+    static let memoryPillBackground = dynamic(lightHex: 0x10B981, darkHex: 0x064E3B, lightAlpha: 0.14, darkAlpha: 0.55)
+    static let memoryPillBorder = dynamic(lightHex: 0x10B981, darkHex: 0x059669, lightAlpha: 0.30, darkAlpha: 0.65)
     static let memoryPillText = dynamic(lightHex: 0x047857, darkHex: 0x6EE7B7)
 
     // MARK: - Semantic Errors / Warnings
-    static let errorBackground = dynamic(lightHex: 0xFEF2F2, darkHex: 0x7F1D1D, darkAlpha: 0.35)
-    static let errorBorder = dynamic(lightHex: 0xFECACA, darkHex: 0xEF4444, darkAlpha: 0.5)
+    static let errorBackground = dynamic(lightHex: 0xFEF2F2, darkHex: 0x7F1D1D, lightAlpha: 0.85, darkAlpha: 0.45)
+    static let errorBorder = dynamic(lightHex: 0xFECACA, darkHex: 0xEF4444, lightAlpha: 0.90, darkAlpha: 0.55)
     static let errorText = dynamic(lightHex: 0xDC2626, darkHex: 0xFCA5A5)
 
     // MARK: - Window Traffic Lights

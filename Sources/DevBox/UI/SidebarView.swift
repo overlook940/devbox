@@ -5,12 +5,12 @@ struct SidebarView: View {
     let tools: [any DevTool]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("开发工具")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundColor(DevBoxTheme.textLabel)
-                    .padding(.horizontal, 4)
+                    .padding(.horizontal, 8)
                     .padding(.bottom, 4)
 
                 ForEach(tools, id: \.id) { tool in
@@ -41,16 +41,11 @@ struct SidebarView: View {
                 ClipboardEmptyCard()
             }
         }
-        .padding(.vertical, 16)
-        .padding(.horizontal, 12)
-        .frame(width: 224)
+        .padding(.vertical, 14)
+        .padding(.horizontal, 10)
+        .frame(width: 214)
         .frame(maxHeight: .infinity)
-        .background(DevBoxTheme.sidebarBackground)
-        .overlay(alignment: .trailing) {
-            Rectangle()
-                .fill(DevBoxTheme.borderSubtle)
-                .frame(width: 1)
-        }
+        .devboxGlassSurface(cornerRadius: 14, tint: DevBoxTheme.sidebarBackground)
     }
 }
 
@@ -80,13 +75,13 @@ private struct SidebarToolRow: View {
                     .foregroundColor(isSelected ? DevBoxTheme.accent : DevBoxTheme.textHint)
             }
             .padding(.horizontal, 10)
-            .frame(height: 36)
+            .frame(height: 35)
             .background(
-                RoundedRectangle(cornerRadius: 8)
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .fill(isSelected ? DevBoxTheme.activeNavBackground : Color.clear)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 8)
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .stroke(isSelected ? DevBoxTheme.activeNavBorder : Color.clear, lineWidth: 1)
             )
             .contentShape(Rectangle())
@@ -124,13 +119,13 @@ private struct ClipboardDetectionCard: View {
                 .foregroundColor(DevBoxTheme.textLabel)
                 .lineLimit(2)
         }
-        .padding(12)
+        .padding(11)
         .background(
-            RoundedRectangle(cornerRadius: 10)
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(DevBoxTheme.clipboardCardBackground)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 10)
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .stroke(DevBoxTheme.borderSubtle, lineWidth: 1)
         )
     }
@@ -152,13 +147,13 @@ private struct ClipboardEmptyCard: View {
                 .foregroundColor(DevBoxTheme.textLabel)
                 .lineLimit(2)
         }
-        .padding(12)
+        .padding(11)
         .background(
-            RoundedRectangle(cornerRadius: 10)
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(DevBoxTheme.clipboardCardBackground)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 10)
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .stroke(DevBoxTheme.borderSubtle, lineWidth: 1)
         )
     }

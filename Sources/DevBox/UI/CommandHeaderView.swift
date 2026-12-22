@@ -44,114 +44,76 @@ struct CommandHeaderView: View {
                         Text("⌘K")
                             .font(.system(size: 10, weight: .semibold))
                             .foregroundColor(DevBoxTheme.textHint)
-                            .padding(.horizontal, 5)
+                            .padding(.horizontal, 6)
                             .padding(.vertical, 2)
                             .background(
-                                RoundedRectangle(cornerRadius: 4)
+                                Capsule()
                                     .fill(DevBoxTheme.secondaryButtonBackground)
                             )
                     }
                 }
-                .padding(.horizontal, 10)
+                .padding(.horizontal, 12)
                 .frame(width: 360, height: 34)
-                .background(
-                    RoundedRectangle(cornerRadius: 8)
-                        .fill(DevBoxTheme.inputBackground)
-                )
+                .devboxGlassCapsule(tint: DevBoxTheme.inputBackground, interactive: true)
                 .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(isSearchFocused ? DevBoxTheme.accent : DevBoxTheme.borderStrong, lineWidth: 1)
+                    Capsule()
+                        .stroke(isSearchFocused ? DevBoxTheme.accent.opacity(0.65) : Color.clear, lineWidth: 1.5)
                 )
             }
 
             Spacer()
 
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
                 Text(hotkeyLabel)
                     .font(.system(size: 11, weight: .medium))
                     .foregroundColor(DevBoxTheme.textMuted)
-                    .padding(.horizontal, 8)
-                    .frame(height: 26)
-                    .background(
-                        RoundedRectangle(cornerRadius: 6)
-                            .fill(DevBoxTheme.sidebarBackground)
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 6)
-                            .stroke(DevBoxTheme.borderSubtle, lineWidth: 1)
-                    )
+                    .padding(.horizontal, 10)
+                    .frame(height: 28)
+                    .devboxGlassCapsule(tint: DevBoxTheme.cardBackground)
 
                 Button {
                     panelManager.togglePin()
                 } label: {
                     Image(systemName: panelManager.isPinned ? "pin.fill" : "pin")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.system(size: 12.5, weight: .medium))
                         .foregroundColor(panelManager.isPinned ? DevBoxTheme.accent : DevBoxTheme.textMuted)
                         .frame(width: 30, height: 30)
-                        .background(
-                            RoundedRectangle(cornerRadius: 6)
-                                .fill(panelManager.isPinned ? DevBoxTheme.activeNavBackground : DevBoxTheme.inputBackground)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 6)
-                                .stroke(panelManager.isPinned ? DevBoxTheme.activeNavBorder : DevBoxTheme.borderSubtle, lineWidth: 1)
-                        )
                 }
                 .buttonStyle(.plain)
+                .devboxGlassCapsule(
+                    tint: panelManager.isPinned ? DevBoxTheme.activeNavBackground : DevBoxTheme.cardBackground,
+                    interactive: true
+                )
                 .help(panelManager.isPinned ? "取消窗口置顶" : "窗口置顶")
 
                 Button {
                     panelManager.hide()
                 } label: {
                     Image(systemName: "eye.slash")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.system(size: 12.5, weight: .medium))
                         .foregroundColor(DevBoxTheme.textMuted)
                         .frame(width: 30, height: 30)
-                        .background(
-                            RoundedRectangle(cornerRadius: 6)
-                                .fill(DevBoxTheme.inputBackground)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 6)
-                                .stroke(DevBoxTheme.borderSubtle, lineWidth: 1)
-                        )
                 }
                 .buttonStyle(.plain)
+                .devboxGlassCapsule(tint: DevBoxTheme.cardBackground, interactive: true)
                 .help("隐藏至菜单栏 (ESC)")
 
                 Button {
                     appState.showSettings = true
                 } label: {
                     Image(systemName: "gearshape")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.system(size: 12.5, weight: .medium))
                         .foregroundColor(DevBoxTheme.textMuted)
                         .frame(width: 30, height: 30)
-                        .background(
-                            RoundedRectangle(cornerRadius: 6)
-                                .fill(DevBoxTheme.inputBackground)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 6)
-                                .stroke(DevBoxTheme.borderSubtle, lineWidth: 1)
-                        )
                 }
                 .buttonStyle(.plain)
+                .devboxGlassCapsule(tint: DevBoxTheme.cardBackground, interactive: true)
                 .help("偏好设置")
             }
         }
         .padding(.horizontal, 16)
-        .frame(height: 56)
-        .background(
-            ZStack {
-                DevBoxTheme.headerBackground
-                WindowDragArea()
-            }
-        )
-        .overlay(alignment: .bottom) {
-            Rectangle()
-                .fill(DevBoxTheme.borderSubtle)
-                .frame(height: 1)
-        }
+        .frame(height: 54)
+        .background(WindowDragArea())
     }
 
     private var hotkeyLabel: String {

@@ -30,28 +30,31 @@ struct MainContainerView: View {
                 }
             )
 
-            HStack(spacing: 0) {
+            HStack(spacing: 12) {
                 SidebarView(appState: appState, tools: filteredTools)
 
-                VStack(spacing: 16) {
+                VStack(spacing: 14) {
                     activeTool.makeView(context: ToolContext(appState: appState))
                         .id(activeTool.id)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
                     WorkspaceKeyboardHintsFooter()
                 }
-                .padding(.vertical, 20)
-                .padding(.horizontal, 24)
+                .padding(.top, 10)
+                .padding(.bottom, 12)
+                .padding(.horizontal, 16)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(DevBoxTheme.windowBackground)
             }
+            .padding(.leading, 10)
+            .padding(.bottom, 10)
+            .padding(.trailing, 4)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .ignoresSafeArea()
-        .background(DevBoxTheme.windowBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .background(GlassWindowBackground(cornerRadius: 16))
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .stroke(DevBoxTheme.borderStrong, lineWidth: 1)
         )
         .overlay(alignment: .top) {
@@ -120,15 +123,8 @@ private struct WorkspaceKeyboardHintsFooter: View {
                 .foregroundColor(DevBoxTheme.textMuted)
         }
         .padding(.horizontal, 14)
-        .frame(height: 38)
-        .background(
-            RoundedRectangle(cornerRadius: 8)
-                .fill(DevBoxTheme.headerBackground)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 8)
-                .stroke(DevBoxTheme.borderSubtle, lineWidth: 1)
-        )
+        .frame(height: 36)
+        .devboxGlassSurface(cornerRadius: 10, tint: DevBoxTheme.cardBackground)
     }
 }
 
